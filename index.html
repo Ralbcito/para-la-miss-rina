@@ -34,7 +34,6 @@
       color: var(--crisp-white);
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       overflow-x: hidden;
-      /* Bloquea el scroll hasta que termine de escribirse el mensaje */
       overflow-y: hidden;
     }
 
@@ -42,50 +41,19 @@
       overflow-y: auto;
     }
 
-    /* Fondo ambiental global */
+    /* Fondo ambiental ligero */
     .ambient-glow {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 32%, rgba(255, 94, 153, 0.16) 0%, rgba(77, 32, 54, 0.1) 36%, transparent 65%),
-        radial-gradient(circle at 50% 72%, rgba(30, 94, 69, 0.14) 0%, transparent 50%);
+        radial-gradient(circle at 50% 34%, rgba(255, 94, 153, 0.13) 0%, rgba(77, 32, 54, 0.08) 32%, transparent 62%),
+        radial-gradient(circle at 50% 72%, rgba(30, 94, 69, 0.12) 0%, transparent 48%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Botón discreto superior para repetir la animación */
-    .replay-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 20;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(247, 178, 204, 0.32);
-      background: rgba(12, 8, 14, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--pale-blush);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .replay-btn:hover {
-      border-color: var(--neon-rose);
-      background: rgba(255, 94, 153, 0.16);
-      box-shadow: 0 0 14px rgba(255, 94, 153, 0.35);
-      color: var(--crisp-white);
-    }
-
     /* ============================================================
-       SECCIÓN 1: FLOR HOLOGRÁFICA 3D ABUNDANTE + MENSAJE
+       SECCIÓN 1: FLOR HOLOGRÁFICA + MENSAJE
        ============================================================ */
     .hero-section {
       position: relative;
@@ -95,138 +63,100 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 16px 36px;
+      padding: 16px 16px 28px;
       z-index: 1;
     }
 
     .hologram-wrapper {
       position: relative;
-      width: min(98vw, 640px);
-      height: min(60vh, 520px);
+      width: min(92vw, 480px);
+      height: min(54vh, 450px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: -8px;
-      cursor: grab;
-    }
-
-    .hologram-wrapper:active {
-      cursor: grabbing;
+      margin-bottom: 4px;
     }
 
     canvas#flowerCanvas {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 14px rgba(255, 94, 153, 0.42));
+      display: block;
+      will-change: transform, opacity;
     }
 
     .message-panel {
       position: relative;
-      width: min(92vw, 560px);
+      width: min(92vw, 540px);
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
       z-index: 3;
     }
 
     .eyebrow {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(0.65rem, 2.2vw, 0.78rem);
+      font-size: clamp(0.66rem, 2.2vw, 0.78rem);
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--pale-blush);
       opacity: 0.88;
-      text-shadow: 0 0 12px rgba(255, 94, 153, 0.55);
+      text-shadow: 0 0 10px rgba(255, 94, 153, 0.5);
     }
 
     .headline {
-      font-size: clamp(1.38rem, 4.8vw, 2.1rem);
+      font-size: clamp(1.36rem, 5vw, 2.15rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.18;
+      line-height: 1.14;
       color: var(--crisp-white);
-      text-shadow: 0 0 18px rgba(242, 242, 242, 0.2);
     }
 
     .headline span {
       color: var(--neon-rose);
-      text-shadow: 0 0 20px rgba(255, 94, 153, 0.72);
-    }
-
-    /* Recuadro elegante de cristal (glassmorphism) con texto justificado */
-    .message-card {
-      width: 100%;
-      padding: 20px 24px;
-      border-radius: 20px;
-      background: rgba(14, 9, 16, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(247, 178, 204, 0.26);
-      box-shadow:
-        0 14px 40px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(255, 94, 153, 0.14),
-        inset 0 0 18px rgba(247, 178, 204, 0.05);
+      text-shadow: 0 0 16px rgba(255, 94, 153, 0.65);
     }
 
     .typewriter-box {
-      min-height: 5.5em;
+      min-height: 4.4em;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(0.82rem, 2.5vw, 0.94rem);
-      line-height: 1.68;
-      color: rgba(242, 242, 242, 0.94);
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    .word-span {
-      display: inline;
-      opacity: 0;
-      animation: fadeInWord 0.45s ease forwards;
-    }
-
-    @keyframes fadeInWord {
-      from {
-        opacity: 0;
-        filter: blur(3px);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0);
-      }
+      font-size: clamp(0.82rem, 2.6vw, 0.94rem);
+      line-height: 1.58;
+      color: rgba(242, 242, 242, 0.92);
+      max-width: 46ch;
+      padding: 0 6px;
     }
 
     .cursor {
       display: inline-block;
       width: 7px;
-      height: 1.08em;
+      height: 1.05em;
       background-color: var(--neon-rose);
-      margin-left: 4px;
+      margin-left: 3px;
       vertical-align: text-bottom;
       box-shadow: 0 0 8px var(--neon-rose);
-      animation: blink 0.9s steps(2, start) infinite;
+      animation: blink 0.85s steps(2, start) infinite;
     }
 
     @keyframes blink {
       to { opacity: 0; }
     }
 
-    /* Indicador para deslizar hacia abajo (aparece al terminar el texto) */
     .scroll-cue {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease;
       text-decoration: none;
       color: var(--mint-glow);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(0.68rem, 2.2vw, 0.76rem);
+      font-size: clamp(0.68rem, 2.2vw, 0.75rem);
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -243,23 +173,23 @@
       gap: 8px;
       padding: 7px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(72, 184, 132, 0.42);
-      background: rgba(30, 94, 69, 0.16);
-      box-shadow: 0 0 18px rgba(72, 184, 132, 0.22);
+      border: 1px solid rgba(72, 184, 132, 0.45);
+      background: rgba(30, 94, 69, 0.18);
+      box-shadow: 0 0 14px rgba(72, 184, 132, 0.22);
     }
 
     .scroll-cue .arrow {
-      font-size: 1.1rem;
-      animation: floatDown 1.6s ease-in-out infinite;
+      font-size: 1.08rem;
+      animation: floatDown 1.5s ease-in-out infinite;
     }
 
     @keyframes floatDown {
       0%, 100% { transform: translateY(0); opacity: 0.75; }
-      50% { transform: translateY(6px); opacity: 1; }
+      50% { transform: translateY(5px); opacity: 1; }
     }
 
     /* ============================================================
-       SECCIÓN 2: RECUERDO ESPECIAL + FONDO DE FLORES Y PÉTALOS
+       SECCIÓN 2: FOTOGRAFÍA + FONDO DE PÉTALOS Y FLORES
        ============================================================ */
     .memory-section {
       position: relative;
@@ -269,11 +199,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 56px 20px 64px;
+      padding: 48px 18px 56px;
       overflow: hidden;
       z-index: 2;
       background:
-        radial-gradient(circle at 50% 48%, rgba(255, 94, 153, 0.12) 0%, rgba(77, 32, 54, 0.22) 38%, rgba(5, 5, 7, 0.96) 76%);
+        radial-gradient(circle at 50% 48%, rgba(255, 94, 153, 0.12) 0%, rgba(77, 32, 54, 0.22) 40%, rgba(5, 5, 7, 0.96) 78%);
     }
 
     canvas#petalsCanvas {
@@ -288,21 +218,20 @@
     .memory-card {
       position: relative;
       z-index: 2;
-      width: min(92vw, 440px);
+      width: min(92vw, 430px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      padding: 26px 22px 28px;
-      border-radius: 26px;
-      background: rgba(12, 8, 14, 0.62);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      gap: 16px;
+      padding: 22px 20px 24px;
+      border-radius: 24px;
+      background: rgba(12, 8, 14, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(247, 178, 204, 0.24);
       box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.65),
-        0 0 36px rgba(255, 94, 153, 0.16),
-        inset 0 0 24px rgba(247, 178, 204, 0.06);
+        0 18px 48px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(255, 94, 153, 0.15);
       text-align: center;
     }
 
@@ -310,12 +239,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(247, 178, 204, 0.42);
-      box-shadow:
-        0 0 26px rgba(255, 94, 153, 0.28),
-        0 10px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 22px rgba(255, 94, 153, 0.24);
       background: rgba(77, 32, 54, 0.25);
     }
 
@@ -324,12 +251,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.03) saturate(1.04);
     }
 
     .memory-caption {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(0.78rem, 2.4vw, 0.9rem);
+      font-size: clamp(0.78rem, 2.4vw, 0.88rem);
       line-height: 1.55;
       color: var(--pale-blush);
       max-width: 34ch;
@@ -361,32 +287,21 @@
 <body>
   <div class="ambient-glow"></div>
 
-  <!-- Botón discreto para repetir la animación del mensaje y la flor -->
-  <button class="replay-btn" id="replayBtn" title="Volver a ver la animación">
-    <span>↻</span> Repetir
-  </button>
-
-  <!-- ============================================================
-       PANTALLA 1: FLOR HOLOGRÁFICA 3D + MENSAJE EN RECUADRO
-       ============================================================ -->
+  <!-- PANTALLA 1: FLOR HOLOGRÁFICA + MENSAJE -->
   <section class="hero-section" id="inicio">
-    <div class="hologram-wrapper" id="hologramWrapper" aria-label="Flor holográfica navideña 3D">
+    <div class="hologram-wrapper" aria-label="Flor holográfica navideña">
       <canvas id="flowerCanvas"></canvas>
     </div>
 
     <div class="message-panel">
-      <!-- [EDITABLE 1] Subtítulo y título principal -->
-      <div class="eyebrow">FELIZ NAVIDAD • 2026</div>
-      <h1 class="headline">Un destello de <span>luz y código. De la Tía para la Miss</span></h1>
+      <!-- [EDITABLE 1] Subtítulo y título -->
+      <div class="eyebrow">FELIZ NAVIDAD DE LA TIA PARA TI• 2026</div>
+      <h1 class="headline">Un destello de <span>luz y código</span></h1>
 
-      <!-- Mensaje justificado en recuadro de cristal con animación fluida -->
-      <div class="message-card">
-        <div class="typewriter-box" aria-live="polite">
-          <span id="typedText"></span><span class="cursor" id="cursor"></span>
-        </div>
+      <div class="typewriter-box" aria-live="polite">
+        <span id="typedText"></span><span class="cursor" id="cursor"></span>
       </div>
 
-      <!-- Botón/indicador que aparece cuando se termina de escribir el mensaje -->
       <a href="#recuerdo" class="scroll-cue" id="scrollCue" aria-label="Desliza hacia abajo para ver la sorpresa">
         <span class="pill">Desliza para ver tu sorpresa</span>
         <span class="arrow">↓</span>
@@ -394,90 +309,65 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       PANTALLA 2: FOTOGRAFÍA ESPECIAL + FONDO DE PÉTALOS Y FLORES
-       ============================================================ -->
+  <!-- PANTALLA 2: FOTOGRAFÍA + FONDO DE FLORECITAS -->
   <section class="memory-section" id="recuerdo">
     <canvas id="petalsCanvas" aria-hidden="true"></canvas>
 
     <div class="memory-card">
-      <!-- [EDITABLE 2] FOTOGRAFÍA ESPECIAL
-           Reemplaza "foto.jpg" por el nombre de tu imagen en la misma carpeta
-           o por un enlace directo HTTPS. -->
+      <!-- [EDITABLE 2] FOTOGRAFÍA ESPECIAL -->
       <div class="memory-frame">
-        <img
-          id="specialPhoto"
-          src="foto.jpg"
-          alt="Nuestro recuerdo especial de Navidad"
-        />
+        <img id="specialPhoto" src="foto.jpg" alt="Nuestro recuerdo especial de Navidad" />
       </div>
 
-      <!-- [EDITABLE 3] Dedicatoria debajo de la fotografía -->
+      <!-- [EDITABLE 3] Dedicatoria -->
       <p class="memory-caption">
-        Entre pétalos y estrellas, este recuerdo es mi forma de decirte gracias por existir y por hacer más bonito cada momento que compartimos.
+        Entre pétalos y estrellas, este recuerdo es mi forma de decirte gracias por existir y por hacer más bonito cada momento.
       </p>
 
       <div class="memory-footer">
         <span class="dot-rose"></span>
-        <span>Hecho especialmente para la mejor Miss</span>
+        <span>Hecho especialmente para la mejor MISS
+        </span>
       </div>
     </div>
   </section>
 
   <script>
     /* ============================================================
-       [EDITABLE 4] MENSAJE NAVIDEÑO (animación fluida palabra por palabra)
+       [EDITABLE 4] MENSAJE NAVIDEÑO Y VELOCIDAD
        ============================================================ */
     const CHRISTMAS_MESSAGE =
-      "Que esta Navidad ilumine tus días con calma, alegría y mil motivos para sonreír. Gracias por ser parte de esos recuerdos que se quedan para siempre. Aunque ya salí del colegio, nuestra historia no termina aquí: siempre voy a estar ahí, unidos por ese lazo increíble que es el anime. Todavía nos quedan muchísimos arcos y experiencias por vivir, así que sigamos compartiéndolos juntos.";
+      "Que esta Navidad ilumine tus días con calma, alegría y mil motivos para sonreír. Gracias por ser parte de esos recuerdos que se quedan para siempre. Aunque ya salimos del colegio, nuestra historia no termina aquí: siempre voy a estar ahí, unidos por ese lazo increíble que es el anime. Todavía nos quedan muchísimos arcos y experiencias por vivir, así que sigamos compartiéndolos juntos.";
 
-    const WORD_SPEED_MS = 115;
+    // Velocidad ágil y fluida (en milisegundos por letra)
+    const TYPING_SPEED_MS = 22;
 
     /* ============================================================
-       MOTOR 1: FLOR HOLOGRÁFICA 3D ABUNDANTE (PEONÍA / ROSA EN CÓDIGO)
+       MOTOR 1: FLOR HOLOGRÁFICA PRE-RENDERIZADA (60 FPS EN MÓVIL)
        ============================================================ */
     const flowerCanvas = document.getElementById("flowerCanvas");
     const fCtx = flowerCanvas.getContext("2d");
 
-    const GLYPHS = ".:;+*#@&%$0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ/<>{}[]";
+    // Canvas oculto donde se dibuja la flor una sola vez con máxima nitidez
+    const flowerBuffer = document.createElement("canvas");
+    const bCtx = flowerBuffer.getContext("2d");
+
+    const GLYPHS = ".:;+*#&%@0123456789abcdefghijklmnopqrstuvwxyz/<>{}[]";
     const PALETTE = {
       neonRose: "#FF5E99",
       dustyMagenta: "#C45B84",
       deepPlum: "#4D2036",
       paleBlush: "#F7B2CC",
-      hotWhite: "#FFF0F6",
       emeraldPine: "#1E5E45",
       mintGlow: "#48B884",
       crispWhite: "#F2F2F2"
     };
 
-    let fW = 0, fH = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let flowerPoints = [];
+    let fW = 0, fH = 0;
     let snowDust = [];
     let startTime = null;
     let typingStarted = false;
-    let typingTimer = null;
-
-    // Parallax / rotación interactiva
-    let targetRotX = 0, targetRotY = 0;
-    let currentRotX = 0, currentRotY = 0;
-
-    const wrapper = document.getElementById("hologramWrapper");
-    function updatePointer(clientX, clientY) {
-      const rect = wrapper.getBoundingClientRect();
-      const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
-      targetRotY = nx * 0.28;
-      targetRotX = -ny * 0.14;
-    }
-
-    wrapper.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
-    wrapper.addEventListener("mouseleave", () => { targetRotX = 0; targetRotY = 0; });
-    wrapper.addEventListener("touchmove", (e) => {
-      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    wrapper.addEventListener("touchend", () => { targetRotX = 0; targetRotY = 0; });
 
     function randomGlyph() {
       return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
@@ -485,145 +375,129 @@
 
     function resizeFlower() {
       const rect = flowerCanvas.getBoundingClientRect();
-      fW = rect.width;
-      fH = rect.height;
+      fW = Math.max(240, rect.width);
+      fH = Math.max(240, rect.height);
+
       flowerCanvas.width = Math.round(fW * dpr);
       flowerCanvas.height = Math.round(fH * dpr);
       fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildFlower();
+
+      flowerBuffer.width = Math.round(fW * dpr);
+      flowerBuffer.height = Math.round(fH * dpr);
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      bakeFlowerSprite();
+      buildSnow();
     }
 
-    function buildFlower() {
-      flowerPoints = [];
-      snowDust = [];
+    // Dibuja la flor completa en el buffer oculto (cero lag durante la animación)
+    function bakeFlowerSprite() {
+      bCtx.clearRect(0, 0, fW, fH);
+      const cx = fW * 0.5;
+      const cy = fH * 0.36;
+      const scale = Math.min(fW, fH) * 0.36;
 
-      const scale = Math.min(fW, fH) * 0.44;
+      // 1. Halo base suave para dar volumen instantáneo
+      const baseGlow = bCtx.createRadialGradient(cx, cy, scale * 0.08, cx, cy, scale * 1.15);
+      baseGlow.addColorStop(0, "rgba(255, 94, 153, 0.34)");
+      baseGlow.addColorStop(0.55, "rgba(196, 91, 132, 0.14)");
+      baseGlow.addColorStop(1, "rgba(5, 5, 7, 0)");
+      bCtx.fillStyle = baseGlow;
+      bCtx.beginPath();
+      bCtx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
+      bCtx.fill();
 
-      // Capas 3D exuberantes tipo peonía / rosa abierta
-      const layers = [
-        { petals: 11, rMax: 1.18, tiltY: 0.42, cup: -0.22, zSpread: 0.28, yBase: 0.10, pts: 950, depth: 0.28 },
-        { petals: 10, rMax: 1.04, tiltY: 0.36, cup: -0.10, zSpread: 0.32, yBase: 0.04, pts: 1050, depth: 0.46 },
-        { petals: 9,  rMax: 0.88, tiltY: 0.32, cup:  0.04, zSpread: 0.34, yBase: -0.02, pts: 980, depth: 0.65 },
-        { petals: 8,  rMax: 0.70, tiltY: 0.28, cup:  0.16, zSpread: 0.30, yBase: -0.06, pts: 780, depth: 0.80 },
-        { petals: 6,  rMax: 0.48, tiltY: 0.25, cup:  0.24, zSpread: 0.22, yBase: -0.09, pts: 520, depth: 0.92 },
-        { petals: 5,  rMax: 0.26, tiltY: 0.22, cup:  0.28, zSpread: 0.14, yBase: -0.11, pts: 280, depth: 1.00 }
-      ];
+      bCtx.textAlign = "center";
+      bCtx.textBaseline = "middle";
 
-      layers.forEach((layer, li) => {
-        for (let i = 0; i < layer.pts; i++) {
-          const t = Math.random() * Math.PI * 2;
-          // Ondulación orgánica en el borde del pétalo
-          const wave = Math.abs(Math.sin(layer.petals * 0.5 * t));
-          const ruffle = 0.07 * Math.sin(layer.petals * 2.5 * t + li);
-          const u = Math.pow(Math.random(), 0.48); // mayor densidad hacia el borde luminoso
-          const rNorm = u * (0.34 + 0.66 * wave + ruffle);
-          const angle = t + li * 0.42;
-
-          // Coordenadas 3D centradas en la flor
-          const x = Math.cos(angle) * rNorm * layer.rMax * scale;
-          const z = Math.sin(angle) * rNorm * layer.rMax * scale * (0.68 + layer.zSpread * 0.4);
-          // Curvatura tipo copa hacia arriba + caída suave en los bordes
-          const yCup = -(rNorm * rNorm) * layer.cup * scale;
-          const y = (layer.yBase + Math.sin(angle) * rNorm * layer.tiltY * 0.42) * scale + yCup;
-
-          // Iluminación cenital y brillo en el borde del pétalo
-          const edgeGlow = Math.pow(u, 2.2) * 0.35;
-          const lightScore = layer.depth * 0.55 + edgeGlow + (1 - Math.abs(y / (scale * 0.8))) * 0.2;
-
-          let color = PALETTE.dustyMagenta;
-          if (lightScore > 1.02) color = PALETTE.hotWhite;
-          else if (lightScore > 0.86) color = PALETTE.paleBlush;
-          else if (lightScore > 0.62) color = PALETTE.neonRose;
-          else if (lightScore < 0.42) color = PALETTE.deepPlum;
-
-          flowerPoints.push({
-            x, y, z,
-            originX: x + (Math.random() - 0.5) * 90,
-            originY: y + (Math.random() - 0.5) * 70,
-            originZ: z + (Math.random() - 0.5) * 90,
-            char: randomGlyph(),
-            size: 5.2 + Math.random() * 4.4,
-            color,
-            alpha: 0.20 + Math.min(0.75, lightScore * 0.62),
-            delay: 0.05 + rNorm * 1.45 + li * 0.14 + Math.random() * 0.28,
-            phase: Math.random() * Math.PI * 2,
-            sway: 1.1 + Math.random() * 1.8
-          });
-        }
-      });
-
-      // Tallo 3D esmeralda
-      const stemTop = scale * 0.18;
-      const stemBottom = scale * 1.28;
-      for (let i = 0; i < 360; i++) {
-        const p = Math.random();
+      // 2. Tallo esmeralda (se dibuja detrás de la flor)
+      const stemTop = cy + scale * 0.28;
+      const stemBottom = fH * 0.94;
+      for (let i = 0; i < 300; i++) {
+        const p = i / 300;
         const y = stemTop + p * (stemBottom - stemTop);
-        const curve = Math.sin(p * Math.PI) * (-scale * 0.08);
-        const radius = (0.048 - p * 0.014) * scale;
-        const theta = Math.random() * Math.PI * 2;
-        const x = curve + Math.cos(theta) * radius;
-        const z = Math.sin(theta) * radius;
-        const color = Math.random() > 0.64 ? PALETTE.mintGlow : PALETTE.emeraldPine;
-
-        flowerPoints.push({
-          x, y, z,
-          originX: x * 2.2,
-          originY: y + 30,
-          originZ: z,
-          char: randomGlyph(),
-          size: 5.6 + Math.random() * 3.4,
-          color,
-          alpha: 0.30 + Math.random() * 0.55,
-          delay: 0.15 + (1 - p) * 1.1,
-          phase: Math.random() * Math.PI * 2,
-          sway: 0.8
-        });
+        const curve = Math.sin(p * Math.PI) * (-scale * 0.07);
+        const spread = (Math.random() - 0.5) * (10 - p * 3.5);
+        bCtx.fillStyle = Math.random() > 0.55 ? PALETTE.mintGlow : PALETTE.emeraldPine;
+        bCtx.globalAlpha = 0.45 + Math.random() * 0.45;
+        bCtx.font = `600 ${6.5 + Math.random() * 2.5}px ui-monospace, Menlo, monospace`;
+        bCtx.fillText(randomGlyph(), cx + curve + spread, y);
       }
 
-      // Dos hojas 3D detalladas
+      // 3. Hojas esmeralda bien definidas
       const leaves = [
-        { yAnchor: stemTop + (stemBottom - stemTop) * 0.34, len: scale * 0.72, angle: -2.42, zDir: 0.22 },
-        { yAnchor: stemTop + (stemBottom - stemTop) * 0.20, len: scale * 0.56, angle: -0.68, zDir: -0.18 }
+        { yAnchor: stemTop + (stemBottom - stemTop) * 0.34, len: scale * 0.68, angle: -2.42 },
+        { yAnchor: stemTop + (stemBottom - stemTop) * 0.22, len: scale * 0.50, angle: -0.68 }
       ];
-
       leaves.forEach((leaf) => {
-        for (let i = 0; i < 240; i++) {
+        for (let i = 0; i < 190; i++) {
           const u = Math.random();
           const v = (Math.random() - 0.5) * 2;
           const envelope = Math.sin(u * Math.PI);
-          const lx = Math.cos(leaf.angle) * (u * leaf.len) - Math.sin(leaf.angle) * (v * envelope * scale * 0.19);
-          const ly = Math.sin(leaf.angle) * (u * leaf.len) + Math.cos(leaf.angle) * (v * envelope * scale * 0.19);
-          const lz = u * leaf.zDir * scale + (Math.random() - 0.5) * 10;
-
-          flowerPoints.push({
-            x: lx,
-            y: leaf.yAnchor + ly,
-            z: lz,
-            originX: lx * 1.35,
-            originY: leaf.yAnchor + ly + 24,
-            originZ: lz,
-            char: randomGlyph(),
-            size: 5.4 + Math.random() * 3.2,
-            color: Math.random() > 0.54 ? PALETTE.mintGlow : PALETTE.emeraldPine,
-            alpha: 0.26 + envelope * 0.62,
-            delay: 0.55 + u * 1.0,
-            phase: Math.random() * Math.PI * 2,
-            sway: 1.2
-          });
+          const lx = Math.cos(leaf.angle) * (u * leaf.len) - Math.sin(leaf.angle) * (v * envelope * scale * 0.17);
+          const ly = Math.sin(leaf.angle) * (u * leaf.len) + Math.cos(leaf.angle) * (v * envelope * scale * 0.17);
+          const isEdge = Math.abs(v) > 0.72 || Math.abs(v) < 0.14;
+          bCtx.fillStyle = isEdge ? PALETTE.mintGlow : PALETTE.emeraldPine;
+          bCtx.globalAlpha = 0.35 + envelope * 0.6;
+          bCtx.font = `600 ${5.8 + Math.random() * 2.8}px ui-monospace, Menlo, monospace`;
+          bCtx.fillText(randomGlyph(), cx + lx, leaf.yAnchor + ly);
         }
       });
 
-      // Partículas de polvo luminoso flotando alrededor
-      for (let i = 0; i < 48; i++) {
+      // 4. Pétalos en capas definidas estilo peonía/rosa holográfica
+      bCtx.save();
+      bCtx.globalCompositeOperation = "lighter";
+
+      const layers = [
+        { petals: 8, radius: 1.06, tilt: 0.60, yOff: scale * 0.16, pts: 720, depth: 0.34 },
+        { petals: 7, radius: 0.90, tilt: 0.52, yOff: scale * 0.08, pts: 680, depth: 0.58 },
+        { petals: 6, radius: 0.70, tilt: 0.45, yOff: scale * 0.01, pts: 560, depth: 0.80 },
+        { petals: 5, radius: 0.48, tilt: 0.39, yOff: -scale * 0.04, pts: 380, depth: 0.95 },
+        { petals: 5, radius: 0.25, tilt: 0.35, yOff: -scale * 0.06, pts: 200, depth: 1.0 }
+      ];
+
+      layers.forEach((layer, idx) => {
+        for (let i = 0; i < layer.pts; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const lobe = 0.42 + 0.58 * Math.pow(Math.abs(Math.cos(layer.petals * 0.5 * t)), 0.72);
+          // Concentra parte de los puntos en el borde para que la forma se lea nítida
+          const rRand = Math.random() < 0.34 ? 0.84 + Math.random() * 0.16 : Math.pow(Math.random(), 0.56);
+          const r = rRand * lobe * scale * layer.radius;
+          const angle = t + idx * 0.38;
+
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r * layer.tilt + layer.yOff;
+
+          const topLight = Math.max(0, 1 - Math.hypot((x - cx) / scale, (y - (cy - scale * 0.22)) / scale));
+          const score = layer.depth * 0.6 + topLight * 0.45;
+
+          if (score > 0.92 || rRand > 0.95) bCtx.fillStyle = PALETTE.paleBlush;
+          else if (score > 0.64) bCtx.fillStyle = PALETTE.neonRose;
+          else if (score > 0.42) bCtx.fillStyle = PALETTE.dustyMagenta;
+          else bCtx.fillStyle = PALETTE.deepPlum;
+
+          bCtx.globalAlpha = 0.26 + score * 0.52;
+          bCtx.font = `600 ${5.2 + Math.random() * 3.4}px ui-monospace, Menlo, monospace`;
+          bCtx.fillText(randomGlyph(), x, y);
+        }
+      });
+
+      bCtx.restore();
+      bCtx.globalAlpha = 1;
+    }
+
+    function buildSnow() {
+      snowDust = [];
+      for (let i = 0; i < 28; i++) {
         snowDust.push({
           x: Math.random() * fW,
           y: Math.random() * fH,
-          r: 0.8 + Math.random() * 1.8,
-          vy: 0.16 + Math.random() * 0.34,
-          vx: (Math.random() - 0.5) * 0.24,
-          alpha: 0.18 + Math.random() * 0.65,
+          r: 0.9 + Math.random() * 1.5,
+          vy: 0.22 + Math.random() * 0.32,
+          vx: (Math.random() - 0.5) * 0.2,
+          alpha: 0.25 + Math.random() * 0.55,
           color: Math.random() > 0.45 ? PALETTE.paleBlush : (Math.random() > 0.5 ? PALETTE.mintGlow : PALETTE.crispWhite),
-          twinkle: Math.random() * Math.PI * 2
+          phase: Math.random() * Math.PI * 2
         });
       }
     }
@@ -631,43 +505,22 @@
     function startTypewriter() {
       const target = document.getElementById("typedText");
       const scrollCue = document.getElementById("scrollCue");
-      target.innerHTML = "";
-      if (typingTimer) clearTimeout(typingTimer);
-
-      const words = CHRISTMAS_MESSAGE.split(" ");
       let idx = 0;
 
-      function typeNextWord() {
-        if (idx < words.length) {
-          const span = document.createElement("span");
-          span.className = "word-span";
-          span.textContent = (idx === 0 ? "" : " ") + words[idx];
-          target.appendChild(span);
-
-          const w = words[idx];
+      function typeNext() {
+        if (idx < CHRISTMAS_MESSAGE.length) {
+          const ch = CHRISTMAS_MESSAGE.charAt(idx);
+          target.textContent += ch;
           idx++;
-          const extraPause = (w.endsWith(".") || w.endsWith(":")) ? 280 : (w.endsWith(",") ? 140 : 0);
-          typingTimer = setTimeout(typeNextWord, WORD_SPEED_MS + extraPause);
+          const delay = ch === "." || ch === "," ? 95 : TYPING_SPEED_MS;
+          setTimeout(typeNext, delay);
         } else {
-          // Mensaje terminado: habilita el scroll y muestra el indicador
           document.body.classList.add("scroll-unlocked");
           scrollCue.classList.add("visible");
         }
       }
-      typeNextWord();
+      typeNext();
     }
-
-    function replayAll() {
-      startTime = null;
-      typingStarted = false;
-      if (typingTimer) clearTimeout(typingTimer);
-      document.getElementById("typedText").innerHTML = "";
-      document.getElementById("scrollCue").classList.remove("visible");
-      document.body.classList.remove("scroll-unlocked");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("replayBtn").addEventListener("click", replayAll);
 
     function renderFlower(timestamp) {
       if (!startTime) startTime = timestamp;
@@ -675,91 +528,46 @@
 
       fCtx.clearRect(0, 0, fW, fH);
 
-      if (!typingStarted && elapsed > 0.75) {
+      // Inicia el mensaje casi de inmediato (0.25s)
+      if (!typingStarted && elapsed > 0.25) {
         typingStarted = true;
         startTypewriter();
       }
 
-      // Interpolación suave de rotación interactiva + respiración automática
-      currentRotX += (targetRotX - currentRotX) * 0.06;
-      currentRotY += (targetRotY - currentRotY) * 0.06;
-      const autoRotY = Math.sin(elapsed * 0.35) * 0.16;
-      const autoRotX = Math.cos(elapsed * 0.25) * 0.05;
-      const rotY = currentRotY + autoRotY;
-      const rotX = currentRotX + autoRotX;
-
-      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-      const fov = 720;
-      const centerX = fW * 0.5;
-      const centerY = fH * 0.39;
-
-      // Dibuja polvo luminoso
+      // Nieve / polvo luminoso ligero (sin shadowBlur costoso)
       for (const s of snowDust) {
         s.y += s.vy;
-        s.x += s.vx + Math.sin(elapsed + s.twinkle) * 0.16;
+        s.x += s.vx + Math.sin(elapsed + s.phase) * 0.14;
         if (s.y > fH + 6) {
           s.y = -6;
           s.x = Math.random() * fW;
         }
-        const flicker = 0.55 + 0.45 * Math.sin(elapsed * 2.1 + s.twinkle);
-        fCtx.save();
-        fCtx.globalAlpha = s.alpha * flicker;
+        fCtx.globalAlpha = s.alpha * (0.65 + 0.35 * Math.sin(elapsed * 2 + s.phase));
         fCtx.fillStyle = s.color;
-        fCtx.shadowColor = s.color;
-        fCtx.shadowBlur = 8;
         fCtx.beginPath();
         fCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         fCtx.fill();
-        fCtx.restore();
       }
 
-      // Dibuja la flor holográfica en 3D
+      // Revelado progresivo de la flor desde el centro hacia afuera + respiración sutil
+      const reveal = Math.min(1, elapsed / 1.5);
+      const ease = 1 - Math.pow(1 - reveal, 3);
+      const breathe = 1 + Math.sin(elapsed * 1.4) * 0.015;
+      const floatY = Math.sin(elapsed * 1.1) * 4;
+
       fCtx.save();
-      fCtx.globalCompositeOperation = "lighter";
-      fCtx.textAlign = "center";
-      fCtx.textBaseline = "middle";
-
-      for (let i = 0; i < flowerPoints.length; i++) {
-        const p = flowerPoints[i];
-        if (elapsed < p.delay) continue;
-
-        const localT = Math.min(1, (elapsed - p.delay) / 1.25);
-        const ease = 1 - Math.pow(1 - localT, 3);
-
-        const floatX = Math.sin(elapsed * 1.1 + p.phase) * p.sway;
-        const floatY = Math.cos(elapsed * 0.85 + p.phase) * (p.sway * 0.55);
-
-        const bx = p.originX + (p.x - p.originX) * ease + floatX;
-        const by = p.originY + (p.y - p.originY) * ease + floatY;
-        const bz = p.originZ + (p.z - p.originZ) * ease;
-
-        // Rotación Y
-        const x1 = bx * cosY - bz * sinY;
-        const z1 = bz * cosY + bx * sinY;
-        // Rotación X
-        const y2 = by * cosX - z1 * sinX;
-        const z2 = z1 * cosX + by * sinX;
-
-        const perspective = fov / (fov + z2 + 120);
-        const sx = centerX + x1 * perspective;
-        const sy = centerY + y2 * perspective;
-        const fontSize = Math.max(3.5, p.size * perspective);
-
-        if (Math.random() < 0.0028) p.char = randomGlyph();
-
-        fCtx.globalAlpha = Math.min(1, p.alpha * ease * (0.75 + 0.35 * perspective));
-        fCtx.fillStyle = p.color;
-        fCtx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
-        fCtx.fillText(p.char, sx, sy);
-      }
-
+      fCtx.globalAlpha = ease;
+      fCtx.translate(fW * 0.5, fH * 0.5 + floatY);
+      fCtx.scale((0.88 + 0.12 * ease) * breathe, (0.88 + 0.12 * ease) * breathe);
+      fCtx.drawImage(flowerBuffer, -fW * 0.5, -fH * 0.5, fW, fH);
       fCtx.restore();
+
+      fCtx.globalAlpha = 1;
       requestAnimationFrame(renderFlower);
     }
 
     /* ============================================================
-       MOTOR 2: FONDO DE FLORECITAS Y PÉTALOS PARA LA SECCIÓN 2
+       MOTOR 2: FONDO LIGERO DE PÉTALOS Y FLORECITAS (SECCIÓN 2)
        ============================================================ */
     const petalsCanvas = document.getElementById("petalsCanvas");
     const pCtx = petalsCanvas.getContext("2d");
@@ -779,18 +587,18 @@
     function buildPetals() {
       floatingItems = [];
       const colors = [PALETTE.neonRose, PALETTE.paleBlush, PALETTE.dustyMagenta, PALETTE.mintGlow];
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 28; i++) {
         const isBlossom = i % 4 === 0;
         floatingItems.push({
           x: Math.random() * pW,
           y: Math.random() * pH,
-          size: isBlossom ? 8 + Math.random() * 8 : 5 + Math.random() * 7,
+          size: isBlossom ? 8 + Math.random() * 7 : 5 + Math.random() * 6,
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.014,
-          vy: 0.28 + Math.random() * 0.42,
-          vx: (Math.random() - 0.5) * 0.28,
-          swayPhase: Math.random() * Math.PI * 2,
-          alpha: 0.24 + Math.random() * 0.42,
+          vy: 0.3 + Math.random() * 0.4,
+          vx: (Math.random() - 0.5) * 0.24,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.26 + Math.random() * 0.42,
           color: colors[i % colors.length],
           isBlossom
         });
@@ -828,29 +636,25 @@
 
       for (const item of floatingItems) {
         item.y += item.vy;
-        item.x += item.vx + Math.sin(t * 0.9 + item.swayPhase) * 0.32;
+        item.x += item.vx + Math.sin(t * 0.9 + item.phase) * 0.28;
         item.rot += item.vRot;
 
-        if (item.y > pH + 24) {
-          item.y = -24;
+        if (item.y > pH + 22) {
+          item.y = -22;
           item.x = Math.random() * pW;
         }
-        if (item.x < -24) item.x = pW + 24;
-        if (item.x > pW + 24) item.x = -24;
+        if (item.x < -22) item.x = pW + 22;
+        if (item.x > pW + 22) item.x = -22;
 
         pCtx.save();
         pCtx.translate(item.x, item.y);
         pCtx.rotate(item.rot);
         pCtx.globalAlpha = item.alpha;
-        pCtx.shadowColor = item.color;
-        pCtx.shadowBlur = 10;
-
         if (item.isBlossom) {
           drawMiniBlossom(pCtx, item.size, item.color);
         } else {
           drawPetal(pCtx, item.size, item.color);
         }
-
         pCtx.restore();
       }
       requestAnimationFrame(renderPetals);
